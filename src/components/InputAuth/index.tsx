@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from 'react'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../constants/path'
+import { useTranslation } from 'react-i18next'
 
 interface InputEmailPropTypes extends InputHTMLAttributes<HTMLInputElement> {
   label: string
@@ -28,6 +29,8 @@ export default function InputAuth({
   placeholder,
   messageForgotPassword
 }: InputEmailPropTypes) {
+  const { t } = useTranslation('register')
+
   return (
     <div>
       <div className='flex items-center justify-between'>
@@ -47,7 +50,9 @@ export default function InputAuth({
               fill='#FF3B30'
             />
           </svg>
-          <p className={classNameErrorMessage}>{errorMessage}</p>
+          <p className={classNameErrorMessage}>
+            {t(Array.isArray(errorMessage) ? errorMessage[0] : errorMessage || '')}
+          </p>
         </div>
       )}
     </div>

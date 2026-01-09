@@ -1,0 +1,32 @@
+{
+  "title": "Đăng ký tài khoản mới",
+  "customer_full_name": "Họ tên khách hàng",
+  "placeholder_customer_full_name": "Nhập họ và tên",
+  "email": "Email",
+  "placeholder_email": "Nhập địa chỉ Email",
+  "password": "Mật khẩu",
+  "placeholder_password": "Nhập mật khâu",
+  "confirm_password": "Xác nhận mật khâu",
+  "placeholder_confirm_password": "Nhập lại mật khẩu",
+  "register": "Đăng ký",
+  "acount": "Đã có tài khoản?",
+  "login": "Đăng nhập",
+  "image-text": "Đăng ký ngay để trở thành một phần của chúng tôi",
+  "error": {
+    "register": {
+      "full_name_min": "Họ và tên phải có ít nhất 6 ký tự",
+      "full_name_invalid_length": "Họ và tên phải có ít nhất 6 - 180 ký tự",
+      "full_name_required": "Vui lòng nhập họ và tên",
+      "email_invalid": "Email không hợp lệ",
+      "email_exists": "Email đã tồn tại",
+      "email_required": "Vui lòng nhập email",
+      "password_min": "Mật khâu phải có ít nhất 6 ký tự",
+      "password_invalid_lenght": "Mật khẩu phải có ít nhất 6 - 180 ký tự",
+      "Password_required": "Vui lòng nhập mật khẩu",
+      "confirm_password_min": "Mật khâu phải có ít nhất 6 ký tự",
+      "confirm_password_invalid_length": "Mật khâu phải có ít nhất 6 - 180 ký tự",
+      "confirm_password_not_match": "Mật khẩu nhập lại không khớp",
+      "confirm_password_required": "Vui nhập mật khâu xác nhận"
+    }
+  }
+}
