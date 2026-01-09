@@ -13,6 +13,8 @@ import type { AuthResponseSuccess } from '../../../types/auth.type'
 import { AppContext } from '../../../contexts/app.context'
 import Loading from '../../../components/Loading'
 import { schemaRegister, type TypeSchemaRegister } from '../../../validation/auth'
+import { useTranslation } from 'react-i18next'
+import { saveLanguage } from '../../../utils/auth'
 
 type FormData = TypeSchemaRegister
 
@@ -20,6 +22,8 @@ export default function Register() {
   const { setAvatar, setRefreshToken, setIsAuthenticated, setUserRole, setEmail, setFullName, setUserId } =
     useContext(AppContext)
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation('register')
+  const currentLanguage = i18n.language as 'vi' | 'en'
 
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024)
 
@@ -54,7 +58,7 @@ export default function Register() {
     onError: (errors: any) => {
       const error = errors.response.data.errors
       setError('email', {
-        message: error.email.message,
+        message: error.email?.key || 'error.register.email_exists',
         type: 'Server'
       })
     }
@@ -69,6 +73,11 @@ export default function Register() {
   const handleSubmitForm = handleSubmit((data: FormData) => {
     registerMutation.mutate(data)
   })
+
+  const handleChangeLanguage = (language: 'vi' | 'en') => {
+    i18n.changeLanguage(language)
+    saveLanguage(language)
+  }
 
   return (
     <div className='min-h-screen flex'>
@@ -91,18 +100,19 @@ export default function Register() {
                   </svg>
                   <p className='text-[#FFFFFF] font-semibold text-[30px]'>Mountshop</p>
                 </div>
-                <p className='font-bold text-[40px] leading-[1.3]'>Đăng ký ngay để trở thành một phần của chúng tôi </p>
+                <p className='font-bold text-[40px] leading-[1.3]'>{t('image-text')}</p>
               </div>
             </div>
           </div>
-          <div className='hidden lg:flex w-1/2 items-center justify-center bg-white'>
+          <div className='relative hidden lg:flex w-1/2 items-center justify-center bg-white'>
+            {/* Content */}
             <div className='w-full max-w-md p-8'>
               <div className='text-center'>
-                <h2 className='text-2xl font-bold text-center text-primary'>Đăng ký tài khoản mới</h2>
+                <h2 className='text-2xl font-bold text-center text-primary'>{t('title')}</h2>
               </div>
               <form className='flex flex-col gap-4 mt-5' onSubmit={handleSubmitForm}>
                 <InputAuth
-                  label='Họ và tên khách hàng'
+                  label={t('customer_full_name')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
@@ -112,23 +122,27 @@ export default function Register() {
                   type='text'
                   name='full_name'
                   errors={errors.full_name}
-                  placeholder='Nhập họ và tên'
+                  placeholder={t('placeholder_customer_full_name')}
                 />
                 <InputAuth
-                  label='Email'
+                  label={t('email')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
                   classNameInput='text-[15px] w-full h-full border border-solid border-[#B3B3B3] placeholder:text-[#666] placeholder:text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none'
                   register={register}
-                  errorMessage={errors?.email?.message as string}
+                  errorMessage={
+                    errors?.email?.message
+                      ? t(Array.isArray(errors.email.message) ? errors.email.message[0] : errors.email.message)
+                      : ''
+                  }
                   type='email'
                   name='email'
                   errors={errors.email}
-                  placeholder='Nhập địa chỉ email'
+                  placeholder={t('placeholder_email')}
                 />
                 <InputAuth
-                  label='Mật khẩu'
+                  label={t('password')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
@@ -138,10 +152,10 @@ export default function Register() {
                   type='password'
                   name='password'
                   errors={errors.password}
-                  placeholder='Nhập mật khẩu'
+                  placeholder={t('placeholder_password')}
                 />
                 <InputAuth
-                  label='Xác nhận mật khẩu'
+                  label={t('confirm_password')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
@@ -151,7 +165,7 @@ export default function Register() {
                   type='password'
                   name='confirm_password'
                   errors={errors.confirm_password}
-                  placeholder='Nhập lại mật khẩu'
+                  placeholder={t('placeholder_confirm_password')}
                 />
                 <button className='w-full bg-blue-600 hover:bg-blue-700 mt-1 text-white py-3 rounded-lg font-medium transition'>
                   {registerMutation.isLoading ? (
@@ -159,16 +173,56 @@ export default function Register() {
                       <Loading className='w-6 h-6 fill-white' />
                     </div>
                   ) : (
-                    <span>Đăng ký</span>
+                    <span>{t('register')}</span>
                   )}
                 </button>
               </form>
               <div className='flex items-center gap-3 justify-center text-center text-sm mt-5'>
-                <span className='block relative'>Đã có tài khoản </span>
+                <span className='block relative'>{t('acount')}</span>
                 <span className='relative after:absolute after:w-[4px] after:h-[4px] after:bg-[#1A1A1A] after:right-0 after:top-[50%] after:translate-y-[-50%] after:rounded-[999px]'></span>
                 <Link to={PATH.LOGIN} className='text-primary font-semibold hover:underline'>
-                  Đăng nhập
+                  {t('login')}
                 </Link>
+              </div>
+            </div>
+            {/* Multilingual */}
+            <div className='absolute top-6 right-8 border border-solid border-gray-300 rounded-lg'>
+              <div className='relative w-full group py-2 px-4'>
+                <button className='flex items-center gap-2'>
+                  {currentLanguage === 'vi' ? 'VN' : 'EN'}
+                  <svg
+                    data-v-40569962
+                    xmlns='http://www.w3.org/2000/svg'
+                    className='w-4 h-4'
+                    fill='none'
+                    viewBox='0 0 24 24'
+                    stroke='currentColor'
+                  >
+                    <path
+                      data-v-40569962
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth={2}
+                      d='M19 9l-7 7-7-7'
+                    />
+                  </svg>
+                </button>
+                <div className='hidden group-hover:block absolute min-w-[190px] top-8 -right-[2px] bg-white border border-solid border-gray-300 rounded-lg z-10'>
+                  <button
+                    onClick={() => handleChangeLanguage('vi')}
+                    className='flex w-full px-4 gap-4 py-5 rounded-tl-lg rounded-tr-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                  >
+                    <span>VN</span>
+                    <span>Tiếng Việt</span>
+                  </button>
+                  <button
+                    onClick={() => handleChangeLanguage('en')}
+                    className='flex w-full px-4 gap-4 py-5 rounded-bl-lg rounded-br-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                  >
+                    <span>EN</span>
+                    <span>English</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -182,12 +236,12 @@ export default function Register() {
             <div className='bg-white w-full max-w-sm rounded-xl shadow-lg p-6'>
               <div className='text-center'>
                 <div className='text-center'>
-                  <h2 className='text-2xl font-bold text-center text-primary'>Đăng ký tài khoản mới</h2>
+                  <h2 className='text-2xl font-bold text-center text-primary'>{t('title')}</h2>
                 </div>
               </div>
               <form className='flex flex-col gap-4 mt-5' onSubmit={handleSubmitForm}>
                 <InputAuth
-                  label='Họ và tên khách hàng'
+                  label={t('customer_full_name')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
@@ -197,23 +251,27 @@ export default function Register() {
                   type='text'
                   name='full_name'
                   errors={errors.full_name}
-                  placeholder='Nhập họ và tên'
+                  placeholder={t('placeholder_customer_full_name')}
                 />
                 <InputAuth
-                  label='Email'
+                  label={t('email')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
                   classNameInput='text-[15px] w-full h-full border border-solid border-[#B3B3B3] placeholder:text-[#666] placeholder:text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 forcus:border-blue-500 outline-none'
                   register={register}
-                  errorMessage={errors?.email?.message as string}
+                  errorMessage={
+                    errors?.email?.message
+                      ? t(Array.isArray(errors.email.message) ? errors.email.message[0] : errors.email.message)
+                      : ''
+                  }
                   type='email'
                   name='email'
                   errors={errors.email}
-                  placeholder='Nhập địa chỉ email'
+                  placeholder={t('placeholder_email')}
                 />
                 <InputAuth
-                  label='Mật khẩu'
+                  label={t('password')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
@@ -223,10 +281,10 @@ export default function Register() {
                   type='password'
                   name='password'
                   errors={errors.password}
-                  placeholder='Nhập mật khẩu'
+                  placeholder={t('placeholder_confirm_password')}
                 />
                 <InputAuth
-                  label='Xác nhận mật khẩu'
+                  label={t('confirm_password')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
@@ -236,7 +294,7 @@ export default function Register() {
                   type='password'
                   name='confirm_password'
                   errors={errors.confirm_password}
-                  placeholder='Nhập lại mật khẩu'
+                  placeholder={t('placeholder_confirm_password')}
                 />
                 <button className='w-full bg-blue-600 hover:bg-blue-700 mt-1 text-white py-3 rounded-lg font-medium transition'>
                   {registerMutation.isLoading ? (
@@ -244,15 +302,15 @@ export default function Register() {
                       <Loading className='w-6 h-6 fill-white' />
                     </div>
                   ) : (
-                    <span>Đăng ký</span>
+                    <span>{t('register')}</span>
                   )}
                 </button>
               </form>
               <div className='flex items-center gap-3 justify-center text-center text-sm mt-5'>
-                <span className='block relative'>Đã có tài khoản </span>
+                <span className='block relative'>{t('acount')}</span>
                 <span className='relative after:absolute after:w-[4px] after:h-[4px] after:bg-[#1A1A1A] after:right-0 after:top-[50%] after:translate-y-[-50%] after:rounded-[999px]'></span>
                 <Link to={PATH.LOGIN} className='text-primary font-semibold hover:underline'>
-                  Đăng nhập
+                  {t('login')}
                 </Link>
               </div>
             </div>

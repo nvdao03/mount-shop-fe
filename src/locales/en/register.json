@@ -1,0 +1,32 @@
+{
+  "title": "Create a new account",
+  "customer_full_name": "Customer Full Name",
+  "placeholder_customer_full_name": "Enter full name",
+  "email": "Email",
+  "placeholder_email": "Enter email address",
+  "password": "Password",
+  "placeholder_password": "Enter password",
+  "confirm_password": "Confirm password",
+  "placeholder_confirm_password": "Re-enter password",
+  "register": "Register",
+  "acount": "Already have an account?",
+  "login": "Login",
+  "image-text": "Sign up now to become part of our community",
+  "error": {
+    "register": {
+      "full_name_min": "Full name must be at least 6 characters long",
+      "full_name_invalid_length": "Full name must be between 6 and 180 characters long",
+      "full_name_required": "Please enter your full name",
+      "email_invalid": "Invalid email address",
+      "email_required": "Please enter your email address",
+      "email_exists": "Email already exists",
+      "password_min": "Password must be at least 6 characters long",
+      "password_invalid_lenght": "Password must be between 6 and 180 characters long",
+      "Password_required": "Please enter your password",
+      "confirm_password_min": "Password must be at least 6 characters long",
+      "confirm_password_invalid_length": "Password must be between 6 and 180 characters long",
+      "confirm_password_not_match": "Passwords do not match",
+      "confirm_password_required": "Please enter your password"
+    }
+  }
+}

@@ -12,26 +12,26 @@ export const schemaLogin = yup.object({
 })
 
 export const schemaRegister = yup.object({
-  email: yup.string().trim().email(AUTH_MESSAGE.EMAIL_INVALID).required(AUTH_MESSAGE.EMAIL_REQUIRED),
+  email: yup.string().trim().email('error.register.email_invalid').required('error.register.email_required'),
   full_name: yup
     .string()
     .trim()
-    .min(6, AUTH_MESSAGE.FULLNAME_INVALID_MIN_LENGTH)
-    .max(180, AUTH_MESSAGE.FULLNAME_INVALID_LENGTH)
-    .required(AUTH_MESSAGE.FULLNAME_REQUIRED),
+    .min(6, 'error.register.full_name_min')
+    .max(180, 'error.register.full_name_invalid_length')
+    .required('error.register.full_name_required'),
   password: yup
     .string()
     .trim()
-    .min(6, AUTH_MESSAGE.PASSWORD_INVALID_MIN_LENGTH)
-    .max(180, AUTH_MESSAGE.PASSWORD_INVALID_LENGTH)
-    .required(AUTH_MESSAGE.PASSWORD_REQUIRED),
+    .min(6, 'error.register.password_min')
+    .max(180, 'error.register.password_invalid_length')
+    .required('error.register.password_required'),
   confirm_password: yup
     .string()
     .trim()
-    .min(6, AUTH_MESSAGE.PASSWORD_INVALID_MIN_LENGTH)
-    .max(180, AUTH_MESSAGE.PASSWORD_INVALID_LENGTH)
-    .oneOf([yup.ref('password')], AUTH_MESSAGE.CONFIRM_PASSWORD_NOT_MATCH)
-    .required(AUTH_MESSAGE.CONFIRM_PASSWORD_REQUIRED)
+    .min(6, 'error.register.confirm_password_min')
+    .max(180, 'error.register.confirm_password_invalid_length')
+    .oneOf([yup.ref('password')], 'error.register.confirm_password_not_match')
+    .required('error.register.confirm_password_required')
 })
 
 export const schemaChangePassword = yup.object({

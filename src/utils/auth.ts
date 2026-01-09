@@ -37,6 +37,10 @@ export const saveSelectedCartIds = (cartIds: number[]) => saveToLocalStorage('ca
 export const getSelectedCartIds = () => JSON.parse(getFromLocalStorage('cartIds') || '[]')
 export const removeSelectedCartIds = () => removeFromLocalStorage('cartIds')
 
+// --- language ---
+export const saveLanguage = (language: 'vi' | 'en') => saveToLocalStorage('language', language)
+export const getLanguage = () => getFromLocalStorage('language')
+
 // --- reset ---
 export const resetToLocalStorage = () => {
   removeAccessToken()
