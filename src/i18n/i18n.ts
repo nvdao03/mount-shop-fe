@@ -2,14 +2,18 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import REGISTER_VI from '../locales/vi/register.json'
 import REGISTER_EN from '../locales/en/register.json'
+import LOGIN_VI from '../locales/vi/login.json'
+import LOGIN_EN from '../locales/en/login.json'
 import { getLanguage } from '../utils/auth'
 
 export const resources = {
   vi: {
-    register: REGISTER_VI
+    register: REGISTER_VI,
+    login: LOGIN_VI
   },
   en: {
-    register: REGISTER_EN
+    register: REGISTER_EN,
+    login: LOGIN_EN
   }
 }
 
@@ -18,7 +22,7 @@ export const defaultNS = 'home'
 i18n.use(initReactI18next).init({
   resources,
   lng: getLanguage() || 'vi',
-  ns: ['register'],
+  ns: ['register', 'login'],
   fallbackLng: 'vi',
   defaultNS,
   interpolation: {

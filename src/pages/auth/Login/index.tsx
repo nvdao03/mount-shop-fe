@@ -20,9 +20,11 @@ import {
   saveAvtar,
   saveEmail,
   saveFullName,
+  saveLanguage,
   saveRefreshToken,
   saveUserRole
 } from '../../../utils/auth'
+import { useTranslation } from 'react-i18next'
 
 type FormData = TypeSchemaLogin
 
@@ -31,6 +33,8 @@ export default function Login() {
     useContext(AppContext)
   const navigate = useNavigate()
   const params = useQueryParams()
+  const { t, i18n } = useTranslation('login')
+  const currentLanguage = i18n.language as 'vi' | 'en'
 
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024)
 
@@ -48,7 +52,8 @@ export default function Login() {
     mutationFn: (body: FormData) => authApi.login(body),
     onSuccess: (response) => {
       const data: AuthResponseSuccess = response.data
-      toast.success(AUTH_MESSAGE.LOGIN_SUCCESS)
+      const successMessage = currentLanguage === 'vi' ? AUTH_MESSAGE.LOGIN_SUCCESS : 'Login successfully'
+      toast.success(successMessage)
       setIsAuthenticated(true)
       setRefreshToken(data.data.refresh_token)
       setUserId(data.data.user.id)
@@ -61,11 +66,11 @@ export default function Login() {
     onError(errors: any) {
       const error = errors.response.data
       setError('email', {
-        message: error.message,
+        message: error.key || 'error.login.failed',
         type: 'Server'
       })
       setError('password', {
-        message: error.message,
+        message: error.key || 'error.login.failed',
         type: 'Server'
       })
     }
@@ -82,6 +87,12 @@ export default function Login() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
+
+  // --- Handle Change Language ---
+  const handleChangeLanguage = (language: 'vi' | 'en') => {
+    i18n.changeLanguage(language)
+    saveLanguage(language)
+  }
 
   // --- Google Oauth 2.0 ---
   const getGoogleOauthUrl = () => {
@@ -143,45 +154,59 @@ export default function Login() {
                   </svg>
                   <p className='text-[#FFFFFF] font-semibold text-[30px]'>Mountshop</p>
                 </div>
-                <p className='font-bold text-[40px] leading-[1.3]'>Thảnh thơi mua sắm cùng chúng tôi</p>
+                <p className='font-bold text-[40px] leading-[1.3]'>{t('image-text')}</p>
               </div>
             </div>
           </div>
           <div className='hidden lg:flex w-1/2 items-center justify-center bg-white'>
             <div className='w-full max-w-md p-8'>
               <div className='text-center'>
-                <h2 className='text-2xl font-bold text-center'>
-                  <span className='text-primary'>Chào mừng</span> bạn quay trở lại
-                </h2>
-                <p className='mb-5 pt-2 leading-[1.5]'>Đăng ký hoặc đăng nhập ngay</p>
+                {currentLanguage === 'vi' ? (
+                  <h2 className='text-2xl font-bold text-center'>
+                    <span className='text-primary'>{t('title_highlight')}</span> {t('title')}
+                  </h2>
+                ) : (
+                  <h2 className='text-2xl font-bold text-center'>
+                    <span className='text-primary'>{t('title')}</span>
+                  </h2>
+                )}
+                <p className='mb-5 pt-2 leading-[1.5]'>{t('sub_title')}</p>
               </div>
               <form className='flex flex-col gap-4' onSubmit={handleSubmitForm}>
                 <InputAuth
-                  label='Email'
+                  label={t('email')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
                   classNameInput='text-[15px] w-full h-full border border-solid border-[#B3B3B3] placeholder:text-[#666] placeholder:text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none'
                   register={register}
-                  errorMessage={errors?.email?.message as string}
+                  errorMessage={
+                    errors?.email?.message
+                      ? t(Array.isArray(errors.email.message) ? errors.email.message[0] : errors.email.message)
+                      : ''
+                  }
                   type='email'
                   name='email'
                   errors={errors.email}
-                  placeholder='Nhập địa chỉ email'
+                  placeholder={t('placeholder_email')}
                 />
                 <InputAuth
-                  label='Mật khẩu'
-                  messageForgotPassword='Quên mật khẩu?'
+                  label={t('password')}
+                  messageForgotPassword={t('forgot_password')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
                   classNameInput='text-[15px] w-full h-full border border-solid border-[#B3B3B3] placeholder:text-[#666] placeholder:text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none'
                   register={register}
-                  errorMessage={errors?.password?.message as string}
+                  errorMessage={
+                    errors?.password?.message
+                      ? t(Array.isArray(errors.password.message) ? errors.password.message[0] : errors.password.message)
+                      : ''
+                  }
                   type='password'
                   name='password'
                   errors={errors.password}
-                  placeholder='Nhập mật khẩu'
+                  placeholder={t('placeholder_password')}
                 />
                 <button className='w-full bg-blue-600 hover:bg-blue-700 mt-1 text-white py-3 rounded-lg font-medium transition'>
                   {loginMutation.isLoading ? (
@@ -189,7 +214,7 @@ export default function Login() {
                       <Loading className='w-6 h-6 fill-white' />
                     </div>
                   ) : (
-                    <span>Đăng nhập</span>
+                    <span>{t('login')}</span>
                   )}
                 </button>
               </form>
@@ -206,11 +231,51 @@ export default function Login() {
                 Continue with Google
               </Link>
               <div className='flex items-center gap-3 justify-center text-center text-sm mt-5'>
-                <span className='block relative'>Chưa có tài khoản</span>
+                <span className='block relative'>{t('account')}</span>
                 <span className='relative after:absolute after:w-[4px] after:h-[4px] after:bg-[#1A1A1A] after:right-0 after:top-[50%] after:translate-y-[-50%] after:rounded-[999px]'></span>
                 <Link to={PATH.REGISTER} className='text-primary font-semibold hover:underline'>
-                  Đăng ký
+                  {t('register')}
                 </Link>
+              </div>
+            </div>
+            {/* Multilingual */}
+            <div className='absolute top-6 right-8 border border-solid border-gray-300 rounded-lg'>
+              <div className='relative w-full group py-2 px-4'>
+                <button className='flex items-center gap-2'>
+                  {currentLanguage === 'vi' ? 'VN' : 'EN'}
+                  <svg
+                    data-v-40569962
+                    xmlns='http://www.w3.org/2000/svg'
+                    className='w-4 h-4'
+                    fill='none'
+                    viewBox='0 0 24 24'
+                    stroke='currentColor'
+                  >
+                    <path
+                      data-v-40569962
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth={2}
+                      d='M19 9l-7 7-7-7'
+                    />
+                  </svg>
+                </button>
+                <div className='hidden group-hover:block absolute min-w-[190px] top-8 -right-[2px] bg-white border border-solid border-gray-300 rounded-lg z-10'>
+                  <button
+                    onClick={() => handleChangeLanguage('vi')}
+                    className='flex w-full px-4 gap-4 py-5 rounded-tl-lg rounded-tr-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                  >
+                    <span>VN</span>
+                    <span>Tiếng Việt</span>
+                  </button>
+                  <button
+                    onClick={() => handleChangeLanguage('en')}
+                    className='flex w-full px-4 gap-4 py-5 rounded-bl-lg rounded-br-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                  >
+                    <span>EN</span>
+                    <span>English</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -223,37 +288,51 @@ export default function Login() {
           <div className='absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4'>
             <div className='bg-white w-full max-w-sm rounded-xl shadow-lg p-6'>
               <div className='text-center'>
-                <h2 className='text-2xl font-bold text-center'>
-                  <span className='text-primary'>Chào mừng</span> bạn quay trở lại
-                </h2>
-                <p className='mb-5 pt-2 leading-[1.5]'>Đăng ký hoặc đăng nhập ngay</p>
+                {currentLanguage === 'vi' ? (
+                  <h2 className='text-2xl font-bold text-center'>
+                    <span className='text-primary'>{t('title_highlight')}</span> {t('title')}
+                  </h2>
+                ) : (
+                  <h2 className='text-2xl font-bold text-center'>
+                    <span className='text-primary'>{t('title')}</span>
+                  </h2>
+                )}
+                <p className='mb-5 pt-2 leading-[1.5]'>{t('sub_title')}</p>
               </div>
               <form className='flex flex-col gap-4' onSubmit={handleSubmitForm}>
                 <InputAuth
-                  label='Email'
+                  label={t('email')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
                   classNameInput='text-[15px] w-full h-full border border-solid border-[#B3B3B3] placeholder:text-[#666] placeholder:text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 forcus:border-blue-500 outline-none'
                   register={register}
-                  errorMessage={errors?.email?.message as string}
+                  errorMessage={
+                    errors?.email?.message
+                      ? t(Array.isArray(errors.email.message) ? errors.email.message[0] : errors.email.message)
+                      : ''
+                  }
                   type='email'
                   name='email'
                   errors={errors.email}
-                  placeholder='Nhập địa chỉ email'
+                  placeholder={t('placeholder_email')}
                 />
                 <InputAuth
-                  label='Mật khẩu'
+                  label={t('password')}
                   classNameLabel='block text-sm mb-1'
                   classNameError='mt-2 flex items-center gap-1'
                   classNameErrorMessage='text-red-500 text-[13px]'
                   classNameInput='text-[15px] w-full h-full border border-solid border-[#B3B3B3] placeholder:text-[#666] placeholder:text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 forcus:border-blue-500 outline-none'
                   register={register}
-                  errorMessage={errors?.password?.message as string}
+                  errorMessage={
+                    errors?.password?.message
+                      ? t(Array.isArray(errors.password.message) ? errors.password.message[0] : errors.password.message)
+                      : ''
+                  }
                   type='password'
                   name='password'
                   errors={errors.password}
-                  placeholder='Nhập mật khẩu'
+                  placeholder={t('placeholder_password')}
                 />
                 <button className='w-full bg-blue-600 hover:bg-blue-700 mt-1 text-white py-3 rounded-lg font-medium transition'>
                   {loginMutation.isLoading ? (
@@ -261,7 +340,7 @@ export default function Login() {
                       <Loading className='w-6 h-6 fill-white' />
                     </div>
                   ) : (
-                    <span>Đăng nhập</span>
+                    <span>{t('login')}</span>
                   )}
                 </button>
               </form>
@@ -278,10 +357,10 @@ export default function Login() {
                 Continue with Google
               </Link>
               <div className='flex items-center gap-3 justify-center text-center text-sm mt-5'>
-                <span className='block relative'>Chưa có tài khoản</span>
+                <span className='block relative'>{t('account')}</span>
                 <span className='relative after:absolute after:w-[4px] after:h-[4px] after:bg-[#1A1A1A] after:right-0 after:top-[50%] after:translate-y-[-50%] after:rounded-[999px]'></span>
                 <Link to={PATH.REGISTER} className='text-primary font-semibold hover:underline'>
-                  Đăng ký
+                  {t('register')}
                 </Link>
               </div>
             </div>

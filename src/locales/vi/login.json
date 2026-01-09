@@ -1,0 +1,24 @@
+{
+  "title_highlight": "Chào mừng",
+  "title": "bạn quay trở lại",
+  "sub_title": "Đăng ký hoặc đăng nhập ngay",
+  "email": "Email",
+  "placeholder_email": "Nhập địa chỉ Email",
+  "password": "Mật khẩu",
+  "placeholder_password": "Nhập mật khâu",
+  "forgot_password": "Quên mật khẩu?",
+  "login": "Đăng nhập",
+  "register": "Đăng ký",
+  "image-text": "Thảnh thơi mua sắm cùng chúng tôi",
+  "account": "Chưa có tài khoản",
+  "error": {
+    "login": {
+      "email_invalid": "Email không hợp lệ",
+      "email_required": "Vui lòng nhập email",
+      "password_min": "Mật khâu phải có ít nhất 6 ký tự",
+      "password_invalid_lenght": "Mật khẩu phải có ít nhất 6 - 180 ký tự",
+      "Password_required": "Vui lòng nhập mật khẩu",
+      "failed": "Email hoặc mật khâu khöng chính xác"
+    }
+  }
+}
