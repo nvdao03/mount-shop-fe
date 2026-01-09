@@ -40,7 +40,8 @@ export default function Register() {
     mutationFn: (body: FormData) => authApi.register(body),
     onSuccess: (response) => {
       const data: AuthResponseSuccess = response.data
-      toast.success(AUTH_MESSAGE.REGISTER_SUCCESS, {
+      const successMessage = currentLanguage === 'vi' ? AUTH_MESSAGE.REGISTER_SUCCESS : 'Register successfully'
+      toast.success(successMessage, {
         style: {
           fontSize: '16px',
           lineHeight: '1.5'

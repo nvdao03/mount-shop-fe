@@ -2,13 +2,13 @@ import * as yup from 'yup'
 import { AUTH_MESSAGE } from '../constants/message'
 
 export const schemaLogin = yup.object({
-  email: yup.string().trim().email(AUTH_MESSAGE.EMAIL_INVALID).required(AUTH_MESSAGE.EMAIL_REQUIRED),
+  email: yup.string().trim().email('error.login.email_invalid').required('error.login.email_required'),
   password: yup
     .string()
     .trim()
-    .min(6, AUTH_MESSAGE.PASSWORD_INVALID_MIN_LENGTH)
-    .max(180, AUTH_MESSAGE.PASSWORD_INVALID_LENGTH)
-    .required(AUTH_MESSAGE.PASSWORD_REQUIRED)
+    .min(6, 'error.login.password_min')
+    .max(180, 'error.login.password_invalid_length')
+    .required('error.login.password_required')
 })
 
 export const schemaRegister = yup.object({

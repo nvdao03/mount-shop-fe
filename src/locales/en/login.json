@@ -1,0 +1,23 @@
+{
+  "title": "Welcome back!",
+  "sub_title": "Sign up or log in now",
+  "email": "Email",
+  "placeholder_email": "Enter email address",
+  "password": "Password",
+  "placeholder_password": "Enter password",
+  "forgot_password": "Forgot password?",
+  "login": "Log in",
+  "register": "Register",
+  "image-text": "Shop with ease together with us",
+  "account": "Don't have an account?",
+  "error": {
+    "login": {
+      "email_invalid": "Invalid email address",
+      "email_required": "Please enter your email address",
+      "password_min": "Password must be at least 6 characters long",
+      "password_invalid_lenght": "Password must be between 6 and 180 characters long",
+      "Password_required": "Please enter your password",
+      "failed": "Incorrect email or password"
+    }
+  }
+}
