@@ -23,7 +23,7 @@ export default function Header() {
   const queryPageProducts: ProductQueryParamsConfig = {}
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
   const currentLanguage = i18n.language as 'vi' | 'en'
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null)
