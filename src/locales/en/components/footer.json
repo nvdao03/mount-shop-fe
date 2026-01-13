@@ -1,0 +1,26 @@
+{
+  "company_name": "Mount Shop Technology Services Joint Stock Company",
+  "phone": "Phone",
+  "email": "Email",
+
+  "about_title": "About Us",
+  "about_us": "About Us",
+  "blog": "Blog",
+  "operating_rules": "Operating Regulations",
+  "terms": "Terms of Use",
+  "installment_support": "Installment Support",
+
+  "policy_title": "About Us",
+  "return_policy": "Return Policy",
+  "shopping_policy": "Shopping Policy",
+  "complaint": "Complaints",
+  "promotion_policy": "Promotion Policy",
+
+  "payment_methods": "Payment Methods",
+  "shipping_partners": "Shipping Partners",
+  "follow_us": "Follow Us",
+
+  "copyright": "© Website Copyright by Nguyen Van Dao",
+  "privacy_policy": "Privacy Policy",
+  "privacy": "Privacy"
+}

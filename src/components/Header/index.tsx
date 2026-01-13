@@ -15,12 +15,16 @@ import AvatarDefault from '../../assets/images/avatar-default.png'
 import { getUsernameFromEmail } from '../../utils/other'
 import { toast } from 'react-toastify'
 import type { ProductQueryParamsConfig } from '../../configs/product.config'
+import { useTranslation } from 'react-i18next'
+import { saveLanguage } from '../../utils/auth'
 
 export default function Header() {
   const { avatar, isAuthenticated, fullName, email } = useContext(AppContext)
   const queryPageProducts: ProductQueryParamsConfig = {}
   const queryClient = useQueryClient()
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation()
+  const currentLanguage = i18n.language as 'vi' | 'en'
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -86,6 +90,12 @@ export default function Header() {
       })
     }
     setMobileSelectedCategory(category)
+  }
+
+  // --- Handle Change Language ---
+  const handleChangeLanguage = (language: 'vi' | 'en') => {
+    i18n.changeLanguage(language)
+    saveLanguage(language)
   }
 
   const brands = getBrandsByCategoryId?.data?.data && getBrandsByCategoryId?.data?.data.data.brands
@@ -248,6 +258,46 @@ export default function Header() {
         </form>
         {/* Right icons */}
         <div className='relative ml-auto flex items-center gap-x-[18px]'>
+          {/* Multilingual */}
+          <div className='hidden md:block ml-auto'>
+            <div className='relative w-full group py-3'>
+              <button className='flex items-center gap-2'>
+                {currentLanguage === 'vi' ? 'VN' : 'EN'}
+                <svg
+                  data-v-40569962
+                  xmlns='http://www.w3.org/2000/svg'
+                  className='w-4 h-4'
+                  fill='none'
+                  viewBox='0 0 24 24'
+                  stroke='currentColor'
+                >
+                  <path
+                    data-v-40569962
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    strokeWidth={2}
+                    d='M19 9l-7 7-7-7'
+                  />
+                </svg>
+              </button>
+              <div className='hidden group-hover:block absolute min-w-[190px] top-8 -right-[2px] bg-white border border-solid border-gray-300 rounded-lg z-10'>
+                <button
+                  onClick={() => handleChangeLanguage('vi')}
+                  className='flex w-full px-4 gap-4 py-5 rounded-tl-lg rounded-tr-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                >
+                  <span>VN</span>
+                  <span>Tiếng Việt</span>
+                </button>
+                <button
+                  onClick={() => handleChangeLanguage('en')}
+                  className='flex w-full px-4 gap-4 py-5 rounded-bl-lg rounded-br-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                >
+                  <span>EN</span>
+                  <span>English</span>
+                </button>
+              </div>
+            </div>
+          </div>
           <button className='bg-[#EAE9FC] hidden lg:block p-2 md:p-2.5 rounded-[50%]'>
             <img src={Notification} alt='' />
           </button>
