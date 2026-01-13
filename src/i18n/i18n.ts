@@ -8,6 +8,8 @@ import FOOTER_VI from '../locales/vi/components/footer.json'
 import FOOTER_EN from '../locales/en/components/footer.json'
 import HEADER_VI from '../locales/vi/components/header.json'
 import HEADER_EN from '../locales/en/components/header.json'
+import FORGOT_PASSWORD_VI from '../locales/vi/forgot-password.json'
+import FORGOT_PASSWORD_EN from '../locales/en/forgot-password.json'
 import { getLanguage } from '../utils/auth'
 
 export const resources = {
@@ -15,13 +17,15 @@ export const resources = {
     register: REGISTER_VI,
     login: LOGIN_VI,
     footer: FOOTER_VI,
-    header: HEADER_VI
+    header: HEADER_VI,
+    forgot_password: FORGOT_PASSWORD_VI
   },
   en: {
     register: REGISTER_EN,
     login: LOGIN_EN,
     footer: FOOTER_EN,
-    header: HEADER_EN
+    header: HEADER_EN,
+    forgot_password: FORGOT_PASSWORD_EN
   }
 }
 
@@ -30,7 +34,7 @@ export const defaultNS = 'home'
 i18n.use(initReactI18next).init({
   resources,
   lng: getLanguage() || 'vi',
-  ns: ['register', 'login', 'footer', 'header'],
+  ns: ['register', 'login', 'footer', 'header', 'forgot_password'],
   fallbackLng: 'vi',
   defaultNS,
   interpolation: {

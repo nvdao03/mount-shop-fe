@@ -57,7 +57,11 @@ export const schemaChangePassword = yup.object({
 })
 
 export const schemaForgotPassword = yup.object({
-  email: yup.string().trim().email(AUTH_MESSAGE.EMAIL_INVALID).required(AUTH_MESSAGE.EMAIL_REQUIRED)
+  email: yup
+    .string()
+    .trim()
+    .email('error.forgot_password.email_invalid')
+    .required('error.forgot_password.email_required')
 })
 
 export const schemaResetPassword = yup.object({
