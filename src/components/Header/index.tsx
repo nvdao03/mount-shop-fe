@@ -23,7 +23,7 @@ export default function Header() {
   const queryPageProducts: ProductQueryParamsConfig = {}
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation('header')
   const currentLanguage = i18n.language as 'vi' | 'en'
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null)
@@ -132,7 +132,7 @@ export default function Header() {
             onMouseLeave={() => setSelectedCategoryId(null)}
           >
             <button className='flex items-center py-2 px-3 bg-[#EAE9FC] rounded-lg gap-x-2'>
-              <span className='block text-[#4F46E5] text-[14px] font-semibold'>Danh mục</span>
+              <span className='block text-[#4F46E5] text-[14px] font-semibold'>{t('category')}</span>
               <img src={CategoryIcon} alt='' />
             </button>
             <div className='absolute mt-[5px] z-10 overflow-y-auto max-h-[346px] invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 bg-white flex flex-col translate-y-[10px] py-2 text-gray-800 rounded-md [box-shadow:0px_0px_8px_0px_rgba(0,_0,_0,_0.25)] left-0 min-w-[250px]'>
@@ -157,7 +157,7 @@ export default function Header() {
             </div>
             {selectedCategoryId && (
               <div className='absolute right-0 mt-[15px] left-[250px] min-w-[300px] lg:min-w-[450px] max-w-[450px] overflow-y-auto h-[346px] p-6 bg-white rounded-md [box-shadow:0px_0px_8px_0px_rgba(0,_0,_0,_0.25)]'>
-                <h3 className='font-semibold'>Thương hiệu</h3>
+                <h3 className='font-semibold'>{t('brand')}</h3>
                 <div className='grid grid-cols-2 lg:grid-cols-4 gap-6 mt-4'>
                   {getBrandsByCategoryId?.isLoading && (
                     <span className='py-2 flex items-center gap-x-4 hover:bg-gray-100 transition'>
@@ -195,7 +195,12 @@ export default function Header() {
         <form
           onSubmit={(e: React.FormEvent<HTMLFormElement>) => {
             e.preventDefault()
-            if (searchValue.trim() === '' && !searchValue) return toast.warning('Vui lớn nhập từ khoá tìm kiếm')
+            if (searchValue.trim() === '' && !searchValue) {
+              if (currentLanguage === 'vi') {
+                return toast.warning(t('enter_search_keyword'))
+              }
+              return toast.warning(t('enter_search_keyword'))
+            }
             navigate(PATH.PRODUCT_LIST, {
               state: {
                 queryPageProducts: {
@@ -211,7 +216,12 @@ export default function Header() {
           <button
             onClick={(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
               e.preventDefault()
-              if (searchValue.trim() === '' && !searchValue) return toast.warning('Vui lớn nhập từ khoá tìm kiếm')
+              if (searchValue.trim() === '' && !searchValue) {
+                if (currentLanguage === 'vi') {
+                  return toast.warning(t('enter_search_keyword'))
+                }
+                return toast.warning(t('enter_search_keyword'))
+              }
               navigate(PATH.PRODUCT_LIST, {
                 state: {
                   queryPageProducts: {
@@ -235,7 +245,7 @@ export default function Header() {
             type='text'
             value={searchValue}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchValue(e.target.value)}
-            placeholder='Tìm kiếm sản phẩm'
+            placeholder={t('search_product')}
             className='w-full rounded-full h-full flex-1 bg-[#E6E6E6] placeholder:text-[#B3B3B3] text-[15px] outline-none py-3 pl-3 text-[#1A1A1A]'
           />
           {searchValue.trim() !== '' && searchValue && (
@@ -359,10 +369,52 @@ export default function Header() {
               <h3 className='font-semibold mt-2 mb-3 text-[16px]'>{mobileSelectedCategory.name}</h3>
             </div>
           ) : (
-            <>
+            <div className='w-full flex items-center'>
+              {/* Logo */}
               <Link to={PATH.HOME} className='flex-shrink-0 text-xl font-bold text-indigo-600'>
                 <img src={Logo} alt='logo' />
               </Link>
+              {/* Language */}
+              <div className='block md:hidden ml-auto mr-5'>
+                <div className='relative w-full group py-3'>
+                  <button className='flex items-center gap-2'>
+                    {currentLanguage === 'vi' ? 'VN' : 'EN'}
+                    <svg
+                      data-v-40569962
+                      xmlns='http://www.w3.org/2000/svg'
+                      className='w-4 h-4'
+                      fill='none'
+                      viewBox='0 0 24 24'
+                      stroke='currentColor'
+                    >
+                      <path
+                        data-v-40569962
+                        strokeLinecap='round'
+                        strokeLinejoin='round'
+                        strokeWidth={2}
+                        d='M19 9l-7 7-7-7'
+                      />
+                    </svg>
+                  </button>
+                  <div className='hidden group-hover:block absolute min-w-[190px] top-8 -right-[2px] bg-white border border-solid border-gray-300 rounded-lg z-10'>
+                    <button
+                      onClick={() => handleChangeLanguage('vi')}
+                      className='flex w-full px-4 gap-4 py-5 rounded-tl-lg rounded-tr-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                    >
+                      <span>VN</span>
+                      <span>Tiếng Việt</span>
+                    </button>
+                    <button
+                      onClick={() => handleChangeLanguage('en')}
+                      className='flex w-full px-4 gap-4 py-5 rounded-bl-lg rounded-br-lg font-medium hover:bg-gray-100 cursor-pointer hover:text-primary'
+                    >
+                      <span>EN</span>
+                      <span>English</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              {/* Close */}
               <button onClick={handleCloseMobile} className='bg-[#EAE9FC] p-3.5 rounded-[50%]'>
                 <svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'>
                   <path
@@ -371,7 +423,7 @@ export default function Header() {
                   />
                 </svg>
               </button>
-            </>
+            </div>
           )}
         </div>
         {/* Màn hình danh mục */}
@@ -411,21 +463,19 @@ export default function Header() {
             ) : (
               <>
                 <div className='mx-4 my-3 p-4 border bg-[#EAE9FC] rounded-lg'>
-                  <p className='text-sm mb-4 text-[#000000] leading-[1.5]'>
-                    Đăng ký hoặc đăng nhập để được hưởng các chương trình ưu đãi
-                  </p>
+                  <p className='text-sm mb-4 text-[#000000] leading-[1.5]'>{t('benefit_notice')}</p>
                   <div className='flex gap-3'>
                     <Link
                       to={PATH.REGISTER}
                       className='flex-1 border border-[#4F46E5] border-solid rounded-lg bg-[white] text-[#4F46E5] py-2 text-center text-sm font-semibold'
                     >
-                      Đăng ký
+                      {t('register')}
                     </Link>
                     <Link
                       to={PATH.LOGIN}
                       className='flex-1 bg-[#4F46E5] text-white rounded-lg py-2 text-center text-sm font-semibold'
                     >
-                      Đăng nhập
+                      {t('login')}
                     </Link>
                   </div>
                 </div>
@@ -524,8 +574,12 @@ export default function Header() {
             <form
               onSubmit={(e: React.FormEvent<HTMLFormElement>) => {
                 e.preventDefault()
-                if (searchValueMobile.trim() === '' && !searchValueMobile)
-                  return toast.warning('Vui lớn nhập từ khoá tìm kiếm')
+                if (searchValueMobile.trim() === '' && !searchValueMobile) {
+                  if (currentLanguage === 'vi') {
+                    return toast.warning(t('enter_search_keyword'))
+                  }
+                  return toast.warning(t('enter_search_keyword'))
+                }
                 navigate(PATH.PRODUCT_LIST, {
                   state: {
                     queryPageProducts: {
@@ -543,14 +597,18 @@ export default function Header() {
                 value={searchValueMobile}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchValueMobile(e.target.value)}
                 type='text'
-                placeholder='Tìm kiếm sản phẩm'
+                placeholder={t('search_product')}
                 className='w-full rounded-full h-[40px] pl-10 pr-4 bg-transparent placeholder:text-[#B3B3B3] text-sm outline-none'
               />
               <button
                 onClick={(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                   e.preventDefault()
-                  if (searchValueMobile.trim() === '' && !searchValueMobile)
-                    return toast.warning('Vui lớn nhập từ khoá tìm kiếm')
+                  if (searchValueMobile.trim() === '' && !searchValueMobile) {
+                    if (currentLanguage === 'vi') {
+                      return toast.warning(t('enter_search_keyword'))
+                    }
+                    return toast.warning(t('enter_search_keyword'))
+                  }
                   navigate(PATH.PRODUCT_LIST, {
                     state: {
                       queryPageProducts: {
@@ -581,7 +639,7 @@ export default function Header() {
           </div>
           {/* Từ khóa nổi bật */}
           <div className='px-4 py-4'>
-            <h4 className='text-sm font-semibold text-[#1A1A1A] mb-3'>Từ khóa nổi bật</h4>
+            <h4 className='text-sm font-semibold text-[#1A1A1A] mb-3'>{t('featured_keywords')}</h4>
             <div className='flex flex-wrap gap-3'>
               {['Iphone 16', 'Xiaomi 15T', 'Điện Thoại OPPO A18', 'Tivi QLED', 'Túi đeo chéo LOUIS VUITTON'].map(
                 (keyword, index) => (
