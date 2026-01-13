@@ -68,16 +68,16 @@ export const schemaResetPassword = yup.object({
   password: yup
     .string()
     .trim()
-    .min(6, AUTH_MESSAGE.PASSWORD_INVALID_MIN_LENGTH)
-    .max(180, AUTH_MESSAGE.PASSWORD_INVALID_LENGTH)
-    .required(AUTH_MESSAGE.PASSWORD_REQUIRED),
+    .min(6, 'error.reset_password.password_min')
+    .max(180, 'error.reset_password.password_invalid_length')
+    .required('error.reset_password.Password_required'),
   confirm_password: yup
     .string()
     .trim()
-    .min(6, AUTH_MESSAGE.PASSWORD_INVALID_MIN_LENGTH)
-    .max(180, AUTH_MESSAGE.PASSWORD_INVALID_LENGTH)
-    .required(AUTH_MESSAGE.PASSWORD_REQUIRED)
-    .oneOf([yup.ref('password')], AUTH_MESSAGE.CONFIRM_PASSWORD_INVALID)
+    .min(6, 'error.reset_password.confirm_password_min')
+    .max(180, 'error.reset_password.confirm_password_invalid_length')
+    .required('error.reset_password.confirm_password_required')
+    .oneOf([yup.ref('password')], 'error.reset_password.confirm_password_not_match')
 })
 
 export type TypeSchemaLogin = yup.InferType<typeof schemaLogin>
