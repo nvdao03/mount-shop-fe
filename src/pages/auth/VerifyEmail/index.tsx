@@ -30,8 +30,6 @@ export default function VerifyEmail() {
     onSuccess: (response) => {
       if (!response.data.data) return
 
-      console.log(response)
-
       const data = response.data as VerifyEmailResponseSuccess
 
       setAvatar(data.data.user.avatar || '')

@@ -29,7 +29,7 @@ export default function InputAuth({
   placeholder,
   messageForgotPassword
 }: InputEmailPropTypes) {
-  const { t } = useTranslation(['register', 'login', 'forgot_password'])
+  const { t } = useTranslation(['register', 'login', 'forgot_password', 'reset_password'])
 
   return (
     <div>
